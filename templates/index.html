@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Каталог книг</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/styles.min.css?h=51a3dc46be9b9f91714755d28e0cc151">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Общие стили анимации */
+        /* Обновленные стили для jumbotron */
+        .jumbotron {
+            padding: 2rem 1rem; /* Уменьшенные отступы */
+            margin-bottom: 1rem; /* Уменьшенный отступ снизу */
+            background-color: #f8f9fa; /* Светло-серый фон */
+            border-radius: 0.3rem; /* Скругление углов */
+        }
+
+        /* Увеличенная высота карточек */
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            min-height: 380px; /* Минимальная высота карточки */
+        }
+        
+        .card-body {
+            flex-grow: 1;
+        }
+
+        /* Остальные стили остаются без изменений */
+        .animated-block {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+        .delay-6 { transition-delay: 0.6s; }
+
+        /* Стили для кнопки "Еще" */
+        .btn-more {
+            background: linear-gradient(135deg, #c4c2c2 0%, #989ea8 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(146, 147, 149, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-more:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(162, 164, 168, 0.4);
+            color: white;
+        }
+        .btn-more:active {
+            transform: translateY(1px);
+        }
+        .btn-more::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #929090 0%, #cfcfe2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .btn-more:hover::after {
+            opacity: 1;
+        }
+        .btn-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        .btn-more:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Анимация карточек книг */
+        .card {
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Анимация для навигации */
+        .navbar {
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="navbarHeader" class="collapse bg-dark animated-block">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8 col-md-7 py-4">
+                        <h4 class="text-white">О нас</h4>
+                        <p class="text-muted">Небольшой сайт с каталогом книг</p>
+                    </div>
+                    <div class="col-sm-4 offset-md-1 py-4">
+                        <h4 class="text-white">Контакты</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="https://www.linkedin.com/in/varun-k-bb9b79107/" class="text-white">Номер телефона</a></li>
+                            <li><a href="https://github.com/varunjha089/Album-Example-Bootstrap/" class="text-white">Почта</a></li>  
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navbar navbar-dark bg-dark shadow-sm animated-block">
+            <div class="container d-flex justify-content-between">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <i class="fa fa-camera"></i>
+                    <strong>&nbsp;Каталог</strong>
+                </a>
+                <button class="btn navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarHeader" 
+                        aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-navicon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        <section class="jumbotron text-center animated-block delay-1">
+            <div class="container">
+                <h1>Книги</h1>
+                <p class="lead text-muted">
+                    Это каталог книг, которые есть на сайте сейчас
+                </p>
+            </div>
+        </section>
+
+    <div class="container py-5 animated-block delay-2">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for book in all_books %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <a href="{% url 'book' book.id %}">
+                        <div class="bd-placeholder-img card-img-top" style="height: 250px; background-color: #eee; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="{{ book.image.url }}" alt="">
+                        </div>
+                        </a>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title" style="text-align: center;">{{ book.name }}</h5>
+                            <hr>
+                            <p class="card-text text-muted" style="display: flex; justify-content: center; align-items: center;">{{ book.author }}</p>
+                            <p class="card-text flex-grow-1">{{ book.description|truncatechars:100 }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Улучшенная кнопка "Еще" -->
+            <div class="text-center mt-5 mb-5 animated-block delay-3">
+                <button class="btn btn-more" onclick="loadMoreBooks()">
+                    Показать еще книги 
+                    <i class="fa fa-arrow-down"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-muted animated-block delay-4">
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function loadMoreBooks() {
+            // Здесь будет логика загрузки дополнительных книг
+            alert('Функция загрузки дополнительных книг будет реализована здесь');
+            // В реальном проекте здесь был бы AJAX-запрос к серверу
+        }
+        
+        // Активация анимации при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animated-block');
+            
+            animatedElements.forEach(element => {
+                // Добавляем класс для активации анимации
+                setTimeout(() => {
+                    element.classList.add('animate');
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>{{ book.name }} - Детали книги</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/styles.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Общие стили анимации */
+        .animated-block {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Задержки для последовательного появления */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+        .delay-6 { transition-delay: 0.6s; }
+        
+        /* Стили для элементов книги */
+        .book-cover {
+            max-height: 500px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .book-cover:hover {
+            transform: scale(1.02);
+        }
+        
+        .book-meta {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .book-meta:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #c4c2c2 0%, #989ea8 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(162, 164, 168, 0.4);
+        }
+        
+        .back-link {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar navbar-dark bg-dark shadow-sm animated-block">
+            <div class="container d-flex justify-content-between">
+                <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
+                    <i class="fa fa-camera"></i>
+                    <strong>&nbsp;Каталог</strong>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main role="main" class="container mt-4">
+        <div class="row">
+            <!-- Левая колонка -->
+            <div class="col-md-4 text-center">
+                <div class="animated-block delay-1">
+                    <img src="{{ book.image.url }}" alt="Обложка книги {{ book.name }}" class="book-cover img-fluid">
+                </div>
+                
+                {% if book.file %}
+                <div class="mt-3 animated-block delay-2">
+                    <a href="{{ book.file.url }}" class="btn btn-download" download>
+                        <i class="fa fa-download"></i> Скачать книгу
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Правая колонка -->
+            <div class="col-md-8">
+                <div class="animated-block delay-1">
+                    <h1>{{ book.name }}</h1>
+                    <h4 class="text-muted">{{ book.author }}</h4>
+                    <hr>
+                </div>
+                
+                <div class="book-meta mb-4 animated-block delay-2">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Год издания:</strong> {{ book.realese_year }}</p>
+                            <p><strong>ISBN:</strong> {{ book.isbn|default:"Не указан" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Жанр:</strong> {{ book.genre }}</p>
+                            <p><strong>Страниц:</strong> {{ book.pages }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animated-block delay-3">
+                    <h3>Описание</h3>
+                    <p class="lead">{{ book.description }}</p>
+                </div>
+                
+                {% if book.review %}
+                <div class="mt-4 p-3 bg-light rounded animated-block delay-4">
+                    <h4>Рецензия</h4>
+                    <p>{{ book.review }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-muted py-4 mt-4 bg-light animated-block delay-5">
+        <div class="container">
+            <p class="text-center">© {% now "Y" %} Каталог книг. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Активация анимации при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animated-block');
+            
+            animatedElements.forEach(element => {
+                // Добавляем класс для активации анимации
+                setTimeout(() => {
+                    element.classList.add('animate');
+                }, 100);
+            });
+            
+            // Анимация для кнопки скачивания при наведении
+            const downloadBtn = document.querySelector('.btn-download');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 6px 20px rgba(162, 164, 168, 0.4)';
+                });
+                
+                downloadBtn.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
